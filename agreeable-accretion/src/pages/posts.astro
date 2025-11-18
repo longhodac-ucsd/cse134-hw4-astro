@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PostCard from "../components/PostCard.astro";
+import { posts } from "../data/posts";
+---
+
+<BaseLayout title="All Notes | CSE 134B Astro Notes">
+  <h1>All notes</h1>
+  <p>
+    These short posts summarize key ideas from CSE 134B: HTML/CSS, forms,
+    validation, and progressive enhancement.
+  </p>
+
+  {posts.map((post) => (
+    <PostCard
+      title={post.title}
+      href={`/posts/${post.slug}`}
+      summary={post.summary}
+      date={post.date}
+      tags={post.tags}
+    />
+  ))}
+</BaseLayout>

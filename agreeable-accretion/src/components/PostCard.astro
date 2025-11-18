@@ -1,0 +1,20 @@
+---
+const { title, href, summary, date, tags = [] } = Astro.props;
+---
+
+<article class="post-card">
+  <h2 class="post-title">
+    <a href={href}>{title}</a>
+  </h2>
+
+  <p class="post-meta">
+    {date && new Date(date).toLocaleDateString()} ·{" "}
+    {tags.length > 0 ? tags.join(" · ") : "CSE 134B"}
+  </p>
+
+  <p class="post-summary">{summary}</p>
+
+  <p class="post-link">
+    <a href={href} aria-label={`Read note: ${title}`}>Read note →</a>
+  </p>
+</article>

@@ -1,0 +1,31 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PostCard from "../components/PostCard.astro";
+import { posts } from "../data/posts";
+---
+
+<BaseLayout
+  title="Home | CSE 134B Astro Notes"
+  description="A tiny Astro blog collecting my notes from CSE 134B: web dev, forms, and progressive enhancement."
+>
+  <section>
+    <h1>Welcome to my CSE 134B Astro Notes</h1>
+    <p>
+      This site is built with Astro as part of HW4 Part 5. I’m using layouts,
+      components, and markdown to collect short notes from the course.
+    </p>
+  </section>
+
+  <section aria-labelledby="recent-notes">
+    <h2 id="recent-notes">Recent notes</h2>
+    {posts.slice(0, 3).map((post) => (
+      <PostCard
+        title={post.title}
+        href={`/posts/${post.slug}`}
+        summary={post.summary}
+        date={post.date}
+        tags={post.tags}
+      />
+    ))}
+  </section>
+</BaseLayout>

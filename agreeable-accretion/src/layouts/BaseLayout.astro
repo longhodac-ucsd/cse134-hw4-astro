@@ -1,0 +1,42 @@
+---
+import "../styles/global.css";
+
+const {
+  title = "CSE 134B Astro Notes",
+  description = "Small Astro site collecting my web dev notes.",
+} = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{title}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="/">CSE 134B Notes</a>
+
+      <nav aria-label="Main navigation">
+        <a href="/" class:active={Astro.url.pathname === "/"}>Home</a>
+        <a
+          href="/posts"
+          class:active={Astro.url.pathname.startsWith("/posts")}
+          >Notes</a
+        >
+        <a href="/about" class:active={Astro.url.pathname === "/about"}
+          >About</a
+        >
+      </nav>
+    </header>
+
+    <main class="site-main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; {new Date().getFullYear()} Long HoDac · Built with Astro</p>
+    </footer>
+  </body>
+</html>
